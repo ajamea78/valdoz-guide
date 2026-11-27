@@ -7,13 +7,17 @@ description: Scans the workspace at session start, maps the 5-milestone Valdoz G
 
 Run this skill at the beginning of every session before taking any action.
 
-## Step 1: Workspace Scan
+## Step 1: Workspace Scan & Mode Detection
 Inspect the workspace to determine project state:
-1. **Blueprint**: Check for `BLUEPRINT.md`.
-2. **Specs**: Check for Gemini / AI Studio `.md` specs, PRDs, or design docs.
-3. **Codebase**: Check for existing application files (`package.json`, `pyproject.toml`, `src/`, etc.).
-4. **Brand Assets**: Check for `.agents/preview/brand-board.html`, logos, or style guides.
-5. **Git & SSH**: Check `git status`, `git remote -v`, local `git config user.name` / `user.email`, and `~/.ssh/config` host aliases.
+1. **Mode Detection**: Detect whether this workspace is:
+   - **New project** (empty or no `BLUEPRINT.md` and no app code)
+   - **Ongoing project** (has `BLUEPRINT.md` and/or existing app code)
+   - **Valdoz Guide itself** (contains `.agents/rules/valdoz-guardrails.md` and `scripts/install.sh`)
+2. **Blueprint**: Check for `BLUEPRINT.md`.
+3. **Specs**: Check for Gemini / AI Studio `.md` specs, PRDs, or design docs.
+4. **Codebase**: Check for existing application files (`package.json`, `pyproject.toml`, `src/`, etc.).
+5. **Brand Assets**: Check for `.agents/preview/brand-board.html`, logos, or style guides.
+6. **Git & SSH**: Check `git status`, `git remote -v`, local `git config user.name` / `user.email`, and `~/.ssh/config` host aliases.
 
 ## Step 2: Map the 5-Milestone Roadmap
 Present the current status against the 5 milestones:
