@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Valdoz Guide — Agensi.io Open-Core Packager
-# Builds clean standalone Core and Pro distributions under dist/ without .git or dev artifacts.
+# Builds Agensi-compliant Core and Pro packages under dist/ with SKILL.md at the ZIP root.
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
@@ -10,33 +10,63 @@ DIST_DIR="$REPO_ROOT/dist"
 CORE_DIR="$DIST_DIR/valdoz-guide-core"
 PRO_DIR="$DIST_DIR/valdoz-guide-pro"
 
-rm -rf "$CORE_DIR" "$PRO_DIR"
-mkdir -p "$CORE_DIR/.agents/rules" "$CORE_DIR/.agents/skills" "$CORE_DIR/scripts"
-mkdir -p "$PRO_DIR/.agents/rules" "$PRO_DIR/.agents/skills" "$PRO_DIR/scripts"
+rm -rf "$CORE_DIR" "$PRO_DIR" "$DIST_DIR/valdoz-guide-core.zip" "$DIST_DIR/valdoz-guide-pro.zip"
+mkdir -p "$CORE_DIR/rules" "$CORE_DIR/skills" "$CORE_DIR/scripts"
+mkdir -p "$PRO_DIR/rules" "$PRO_DIR/skills" "$PRO_DIR/assets" "$PRO_DIR/scripts"
 
 # --- Core Tier (Free) ---
+cp "$REPO_ROOT/.agents/skills/valdoz-conductor/SKILL.md" "$CORE_DIR/SKILL.md"
 cp "$REPO_ROOT/AGENTS.md" "$CORE_DIR/"
 cp "$REPO_ROOT/README.md" "$CORE_DIR/"
 cp "$REPO_ROOT/LICENSE" "$CORE_DIR/"
 cp "$REPO_ROOT/scripts/install.sh" "$CORE_DIR/scripts/"
-cp "$REPO_ROOT/.agents/rules/valdoz-guardrails.md" "$CORE_DIR/.agents/rules/"
-cp -r "$REPO_ROOT/.agents/skills/valdoz-conductor" "$CORE_DIR/.agents/skills/"
-cp -r "$REPO_ROOT/.agents/skills/milestone-intake" "$CORE_DIR/.agents/skills/"
+cp "$REPO_ROOT/.agents/rules/valdoz-guardrails.md" "$CORE_DIR/rules/"
+cp -r "$REPO_ROOT/.agents/skills/milestone-intake" "$CORE_DIR/skills/"
+cp -r "$REPO_ROOT/.agents/skills/github-setup" "$CORE_DIR/skills/"
+
+# Append packaged relative paths to Core root SKILL.md
+cat >> "$CORE_DIR/SKILL.md" <<'EOF'
+
+## Packaged Paths (Core)
+- Guardrails: `rules/valdoz-guardrails.md`
+- Milestone 1 (Intake): `skills/milestone-intake/SKILL.md`
+- GitHub Setup: `skills/github-setup/SKILL.md`
+EOF
 
 # --- Pro Tier (Full 5-Milestone Suite + Visual Assets + Multi-GitHub) ---
+cp "$REPO_ROOT/.agents/skills/valdoz-conductor/SKILL.md" "$PRO_DIR/SKILL.md"
 cp "$REPO_ROOT/AGENTS.md" "$PRO_DIR/"
 cp "$REPO_ROOT/README.md" "$PRO_DIR/"
 cp "$REPO_ROOT/LICENSE" "$PRO_DIR/"
 cp "$REPO_ROOT/scripts/install.sh" "$PRO_DIR/scripts/"
-cp "$REPO_ROOT/.agents/rules/valdoz-guardrails.md" "$PRO_DIR/.agents/rules/"
-cp -r "$REPO_ROOT/.agents/skills/"* "$PRO_DIR/.agents/skills/"
+cp "$REPO_ROOT/.agents/rules/valdoz-guardrails.md" "$PRO_DIR/rules/"
+cp -r "$REPO_ROOT/.agents/skills/"* "$PRO_DIR/skills/"
 if [ -d "$REPO_ROOT/pro/.agents/skills" ]; then
-  cp -r "$REPO_ROOT/pro/.agents/skills/"* "$PRO_DIR/.agents/skills/"
+  cp -r "$REPO_ROOT/pro/.agents/skills/"* "$PRO_DIR/skills/"
+fi
+if [ -d "$REPO_ROOT/pro/.agents/skills/milestone-brand-ui/assets" ]; then
+  cp -r "$REPO_ROOT/pro/.agents/skills/milestone-brand-ui/assets/"* "$PRO_DIR/assets/"
 fi
 
-# Optional zip archives if `zip` is installed
+# Append packaged relative paths to Pro root SKILL.md
+cat >> "$PRO_DIR/SKILL.md" <<'EOF'
+
+## Packaged Paths (Pro)
+- Guardrails: `rules/valdoz-guardrails.md`
+- Conductor: `skills/valdoz-conductor/SKILL.md`
+- Milestone 1 (Intake): `skills/milestone-intake/SKILL.md`
+- Milestone 2 (Brand & UI): `skills/milestone-brand-ui/SKILL.md`
+  - Starter Templates: `assets/brand-board-template.html`, `assets/saas-app-board.html`, `assets/storefront-editorial-board.html`
+- Milestone 3 (Architecture): `skills/milestone-architecture/SKILL.md`
+- Milestone 4 (Infra & Security): `skills/milestone-infra-sec/SKILL.md`
+- Milestone 5 (Build & QA): `skills/milestone-build-qa/SKILL.md`
+- GitHub Setup: `skills/github-setup/SKILL.md`
+EOF
+
+# Build ZIP archives with SKILL.md at the ZIP root
 if command -v zip >/dev/null 2>&1; then
-  (cd "$DIST_DIR" && rm -f valdoz-guide-core.zip valdoz-guide-pro.zip && zip -rq valdoz-guide-core.zip valdoz-guide-core && zip -rq valdoz-guide-pro.zip valdoz-guide-pro)
+  (cd "$CORE_DIR" && zip -rq "$DIST_DIR/valdoz-guide-core.zip" .)
+  (cd "$PRO_DIR" && zip -rq "$DIST_DIR/valdoz-guide-pro.zip" .)
   echo "Created ZIP archives in: $DIST_DIR/"
 fi
 
