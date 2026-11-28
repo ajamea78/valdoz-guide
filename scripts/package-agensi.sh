@@ -16,6 +16,7 @@ mkdir -p "$PRO_DIR/rules" "$PRO_DIR/skills" "$PRO_DIR/assets" "$PRO_DIR/scripts"
 
 # --- Core Tier (Free) ---
 cp "$REPO_ROOT/.agents/skills/valdoz-conductor/SKILL.md" "$CORE_DIR/SKILL.md"
+sed -i '0,/^name: .*/s//name: valdoz-guide-core/' "$CORE_DIR/SKILL.md"
 cp "$REPO_ROOT/AGENTS.md" "$CORE_DIR/"
 cp "$REPO_ROOT/README.md" "$CORE_DIR/"
 cp "$REPO_ROOT/LICENSE" "$CORE_DIR/"
@@ -23,6 +24,7 @@ cp "$REPO_ROOT/scripts/install.sh" "$CORE_DIR/scripts/"
 cp "$REPO_ROOT/.agents/rules/valdoz-guardrails.md" "$CORE_DIR/rules/"
 cp -r "$REPO_ROOT/.agents/skills/milestone-intake" "$CORE_DIR/skills/"
 cp -r "$REPO_ROOT/.agents/skills/github-setup" "$CORE_DIR/skills/"
+rm -rf "$CORE_DIR/skills/valdoz-conductor"
 
 # Append packaged relative paths to Core root SKILL.md
 cat >> "$CORE_DIR/SKILL.md" <<'EOF'
@@ -35,6 +37,7 @@ EOF
 
 # --- Pro Tier (Full 5-Milestone Suite + Visual Assets + Multi-GitHub) ---
 cp "$REPO_ROOT/.agents/skills/valdoz-conductor/SKILL.md" "$PRO_DIR/SKILL.md"
+sed -i '0,/^name: .*/s//name: valdoz-guide-pro/' "$PRO_DIR/SKILL.md"
 cp "$REPO_ROOT/AGENTS.md" "$PRO_DIR/"
 cp "$REPO_ROOT/README.md" "$PRO_DIR/"
 cp "$REPO_ROOT/LICENSE" "$PRO_DIR/"
