@@ -9,21 +9,12 @@ Valdoz Guide replaces heavy Python/SCAR scaffolding with lightweight `.agents/` 
 - **Universal Rules**: Root `AGENTS.md` mirrors `.agents/rules/valdoz-guardrails.md` so any `AGENTS.md`-aware coding agent enforces the same workspace-scan-first, zero-hallucination, 1-question-at-a-time, and approval-gate rules.
 - **Standard Skills**: Every `SKILL.md` under `.agents/skills/` uses standard `name` + `description` YAML frontmatter compatible with Antigravity and Agensi.io.
 
-## Open-Core Tiers (Agensi.io)
+## Free Core vs. Pro Suite
 
-### Core (Free)
-- `AGENTS.md` & `.agents/rules/valdoz-guardrails.md` — Always-on guardrails.
-- `valdoz-conductor` — Session-start workspace scanner & 5-milestone roadmap mapper.
-- `milestone-intake` — Adaptive 1-question-at-a-time discovery → `BLUEPRINT.md`.
-- `scripts/install.sh`, `README.md`, `LICENSE`.
-
-### Pro (Paid Bundle)
-Includes everything in **Core**, plus:
-- `milestone-brand-ui` + `assets/brand-board-template.html` — 3-direction SVG logo, palette, typography & mini-UI comparison board.
-- `milestone-architecture` — Data schema, API contracts, folder tree & dependency-ordered build slices.
-- `milestone-infra-sec` — Per-repo GitHub SSH/identity binding, dynamic hosting/storage, `.env.example`, RBAC/RLS & input validation.
-- `milestone-build-qa` — Slice-by-slice build, verification & gated `git push`.
-- `github-setup` — Multi-account GitHub SSH & local `.git/config` helper.
+| Tier | Price | What's Included | Get It on Agensi |
+|---|---|---|---|
+| **Valdoz Guide Core** | **$0 (Free)** | Workspace scanner, 1-question-at-a-time `BLUEPRINT.md` intake, multi-account GitHub SSH binding, and hard approval gates. | [Get Core on Agensi](https://www.agensi.io/r/AKHALIL?utm_source=github) |
+| **Valdoz Guide Pro** | **$14.99** | Everything in Core plus browser-previewable HTML/SVG Brand & UI Direction Boards (`brand-board-template.html`, `saas-app-board.html`, `storefront-editorial-board.html`), schema & API contracts, default-deny RBAC/RLS security baselines, and sequenced slice-by-slice QA gates. | [Get Pro on Agensi](https://www.agensi.io/r/AKHALIL?utm_source=github) |
 
 ## Quick Install
 
