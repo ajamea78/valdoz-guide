@@ -6,7 +6,7 @@ Valdoz Guide replaces heavy Python/SCAR scaffolding with lightweight `.agents/` 
 
 ## Cross-Agent Compatibility
 
-- **Universal Rules**: Root `AGENTS.md` mirrors `.agents/rules/valdoz-guardrails.md` so any `AGENTS.md`-aware coding agent enforces the same workspace-scan-first, zero-hallucination, 1-question-at-a-time, and approval-gate rules.
+- **Universal Router**: Root `AGENTS.md` routes `AGENTS.md`-aware coding agents (Codex CLI, Gemini CLI, etc.) to `.agents/rules/valdoz-guardrails.md` and `.agents/skills/valdoz-conductor/SKILL.md` without duplicating the full rulebook. Other harnesses (Claude Code, Cursor, Windsurf, GitHub Copilot) can point their instruction file to `AGENTS.md` or copy `SKILL.md`.
 - **Standard Skills**: Every `SKILL.md` under `.agents/skills/` uses standard `name` + `description` YAML frontmatter compatible with Antigravity and Agensi.io.
 
 ## Free Core vs. Pro Suite
@@ -18,10 +18,16 @@ Valdoz Guide replaces heavy Python/SCAR scaffolding with lightweight `.agents/` 
 
 ## Quick Install
 
-From your target project root:
+From your target project root (copies `.agents/rules/`, `.agents/skills/`, and `AGENTS.md`):
 
 ```bash
 bash "/path/to/valdoz-guide/scripts/install.sh" .
+```
+
+If you have `pro/.agents/skills/` locally, pass `--pro` to include Pro milestone skills:
+
+```bash
+bash "/path/to/valdoz-guide/scripts/install.sh" --pro .
 ```
 
 ## Packaging for Agensi.io
