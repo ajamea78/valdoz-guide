@@ -44,6 +44,7 @@ cp -r "$REPO_ROOT/.agents/skills/"* "$PRO_DIR/skills/"
 if [ -d "$REPO_ROOT/pro/.agents/skills" ]; then
   cp -r "$REPO_ROOT/pro/.agents/skills/"* "$PRO_DIR/skills/"
 fi
+rm -rf "$PRO_DIR/skills/valdoz-conductor"
 if [ -d "$REPO_ROOT/pro/.agents/skills/milestone-brand-ui/assets" ]; then
   cp -r "$REPO_ROOT/pro/.agents/skills/milestone-brand-ui/assets/"* "$PRO_DIR/assets/"
 fi
@@ -53,7 +54,6 @@ cat >> "$PRO_DIR/SKILL.md" <<'EOF'
 
 ## Packaged Paths (Pro)
 - Guardrails: `rules/valdoz-guardrails.md`
-- Conductor: `skills/valdoz-conductor/SKILL.md`
 - Milestone 1 (Intake): `skills/milestone-intake/SKILL.md`
 - Milestone 2 (Brand & UI): `skills/milestone-brand-ui/SKILL.md`
   - Starter Templates: `assets/brand-board-template.html`, `assets/saas-app-board.html`, `assets/storefront-editorial-board.html`
