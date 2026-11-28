@@ -29,5 +29,6 @@ Present the current status against the 5 milestones:
 
 ## Step 3: Confirm Starting Milestone
 - Summarize what was found in the scan.
-- Recommend the next logical milestone (e.g., Milestone 1 if no `BLUEPRINT.md`, or the first incomplete milestone).
-- Ask the user to confirm before loading that milestone's `SKILL.md`.
+- **Quick Question Bypass**: If the user only asked a targeted question about existing code, answer it directly after the scan without forcing a milestone transition.
+- **API-Only / CLI Projects**: If the project has no UI/frontend, recommend skipping Milestone 2 (`milestone-brand-ui`) and moving directly from Milestone 1 to Milestone 3 (`milestone-architecture`).
+- Otherwise, recommend the next logical milestone (e.g., Milestone 1 if no `BLUEPRINT.md`, or the first incomplete milestone) and ask the user to confirm before loading that milestone's `SKILL.md`.

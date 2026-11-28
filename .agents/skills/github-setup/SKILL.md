@@ -8,7 +8,7 @@ description: Inspects ~/.ssh/config host aliases, asks which GitHub account shou
 Run this skill whenever initializing or binding a project's GitHub repository.
 
 ## Step 1: Audit SSH & Git
-1. Read `~/.ssh/config` to list configured GitHub host aliases (e.g., `github-ajamea78`, `github-work`).
+1. Read `~/.ssh/config` to list configured GitHub host aliases (e.g., `github-personal`, `github-work`).
 2. Check `git status` and `git remote -v` in the current workspace.
 
 ## Step 2: Ask One Question
